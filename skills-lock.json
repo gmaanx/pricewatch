@@ -1,0 +1,102 @@
+{
+  "skills": {
+    "api-security-best-practices": {
+      "commit": "5ae700262fb751d7861fd292bc115d1bad66e477",
+      "computedHash": "37a80c0cbf22d07762159adbe81ee7e6cf34f82ce7583e2169cf2093d47de19c",
+      "ref": "5ae700262fb751d7861fd292bc115d1bad66e477",
+      "skillPath": "skills/api-security-best-practices/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "async-python-patterns": {
+      "commit": "5ae700262fb751d7861fd292bc115d1bad66e477",
+      "computedHash": "627ef29f0d16050e67371aa4ce9ba88b70d3e596cd89adab26bf4d41c7cce88a",
+      "ref": "5ae700262fb751d7861fd292bc115d1bad66e477",
+      "skillPath": "skills/async-python-patterns/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "fastapi-pro": {
+      "commit": "5ae700262fb751d7861fd292bc115d1bad66e477",
+      "computedHash": "daefb19d3ee8e410cd202c5851aacb236a17ae5054b3df84dd9e17ffef6312b0",
+      "ref": "5ae700262fb751d7861fd292bc115d1bad66e477",
+      "skillPath": "skills/fastapi-pro/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "python-testing-patterns": {
+      "commit": "5ae700262fb751d7861fd292bc115d1bad66e477",
+      "computedHash": "a8331769b8f319b23fccfa6da84fa928e705850ebe276b5b0200d13cf0cea5e1",
+      "ref": "5ae700262fb751d7861fd292bc115d1bad66e477",
+      "skillPath": "skills/python-testing-patterns/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "react-best-practices": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "d54bec202369196fb94fd59d84ef1ed9272d5f76156abf5a8d0f0f367dc1a75f",
+      "ref": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "skillName": "vercel-react-best-practices",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "systematic-debugging": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "79ff0583175346e39431b0dc713b223edd1bd7a7ea2b6c8b78b2fb9a3fed6782",
+      "ref": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "skillPath": "skills/systematic-debugging/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "test-driven-development": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "2782702b2cf69ace085ed30d067b6f8bfd2d777ad51770fc5bdae9cb5c1b5c04",
+      "ref": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "skillPath": "skills/test-driven-development/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "verification-before-completion": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "09b0e3a4689c1c38a3b8fc6ef57a1d4165aa33c0013d546dbde9dd348941a319",
+      "ref": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "skillPath": "skills/verification-before-completion/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "ref": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "webapp-testing": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "48cd9a742a59250edec6db89cf081ef5465f365e2133f6d6c5e29c380b754b7d",
+      "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "skillPath": "skills/webapp-testing/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "xlsx": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "5100b54957a73ce2cb55933b224a483793f5f71555a181f287f43f94a9c1e149",
+      "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "skillPath": "skills/xlsx/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
