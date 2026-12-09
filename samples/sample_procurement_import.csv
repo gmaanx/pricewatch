@@ -1,0 +1,4 @@
+supplier_sku,buyer_sku,gtin,name,supplier_key,category,pack_quantity,base_uom,reference_quantity,currency,tax_basis,account_context,pricing_scope,variants
+00039100,CV-0391,04006381391009,Spring-Loaded Check Valve DN32 PN40 SS316,eurovalve_api,Process Valves,5,EA,25,EUR,EX_TAX,CONTRACT-EU-01,CONTRACT_FIXED,material=SS316;cracking_bar=0.5
+00419820,FN-4198,07312345419827,DIN 933 Hex Bolt M10x40 A4-70 (Box 100),nordic_fasteners_feed,Fasteners,100,EA,100,EUR,EX_TAX,TIER-NORDIC-A,ACCOUNT_TIER,grade=A4-70;thread=M10x40
+00889120,LB-8891,07312345889122,Synthetic Compressor Fluid ISO VG 46 (1 KG),nordic_fasteners_feed,Lubricants,1,KG,10,EUR,EX_TAX,PUBLIC,PUBLIC_LIST,viscosity=VG46

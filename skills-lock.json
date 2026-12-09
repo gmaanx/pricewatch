@@ -1,5 +1,13 @@
 {
   "skills": {
+    "api-rate-limit-handler": {
+      "commit": "5ae700262fb751d7861fd292bc115d1bad66e477",
+      "computedHash": "07b936cc4879ce036d86ec9d5c4aeb6d5c7d0176c5901c172a6fef432a3a7131",
+      "ref": "5ae700262fb751d7861fd292bc115d1bad66e477",
+      "skillPath": "skills/api-rate-limit-handler/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
     "api-security-best-practices": {
       "commit": "5ae700262fb751d7861fd292bc115d1bad66e477",
       "computedHash": "37a80c0cbf22d07762159adbe81ee7e6cf34f82ce7583e2169cf2093d47de19c",
@@ -13,6 +21,14 @@
       "computedHash": "627ef29f0d16050e67371aa4ce9ba88b70d3e596cd89adab26bf4d41c7cce88a",
       "ref": "5ae700262fb751d7861fd292bc115d1bad66e477",
       "skillPath": "skills/async-python-patterns/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "docker-expert": {
+      "commit": "5ae700262fb751d7861fd292bc115d1bad66e477",
+      "computedHash": "9349fd5c99f7174d33bcf70c08441342fdb07e41c8892c0ac2a4a55303f44304",
+      "ref": "5ae700262fb751d7861fd292bc115d1bad66e477",
+      "skillPath": "skills/docker-expert/SKILL.md",
       "source": "sickn33/agentic-awesome-skills",
       "sourceType": "github"
     },

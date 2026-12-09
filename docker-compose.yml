@@ -1,0 +1,23 @@
+services:
+  pricewatch:
+    build:
+      context: .
+      target: runtime
+    image: pricewatch:1.0.0
+    container_name: pricewatch-app
+    # Localhost-only default exposure per security policy
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      PRICEWATCH_APP_ENV: production
+      PRICEWATCH_DEMO_MODE: "true"
+      PRICEWATCH_DB_PATH: /app/data/db/pricewatch.db
+      PRICEWATCH_EXPORT_DIR: /app/data/exports
+      PRICEWATCH_SCHEDULER_POLL_SECONDS: "30"
+    volumes:
+      - ./data/db:/app/data/db
+      - ./data/exports:/app/data/exports
+    restart: unless-stopped
+    stop_grace_period: 20s
+    security_opt:
+      - no-new-privileges:true
