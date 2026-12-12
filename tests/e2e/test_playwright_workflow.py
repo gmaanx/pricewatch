@@ -80,8 +80,10 @@ def test_complete_customer_procurement_workflow_and_responsive_layout(live_serve
 
         # 1 & 2. Start PriceWatch and verify Demo Mode disclosure on Overview
         page.goto(base_url, wait_until="networkidle")
-        assert page.get_by_text("Demo Mode Active:").is_visible()
-        assert page.get_by_role("heading", name="Procurement Price Integrity Overview").is_visible()
+        assert page.get_by_text("Demo Mode · Simulated data").is_visible()
+        assert page.get_by_role("heading", name="Price Overview").is_visible()
+        assert page.evaluate("getComputedStyle(document.documentElement).colorScheme") == "dark"
+        assert page.locator("header nav").get_by_role("button", name="Overview").get_attribute("aria-current") == "page"
 
         # Check zero horizontal layout overflow on 1440x900 desktop
         overflow_desktop = page.evaluate(
@@ -90,7 +92,7 @@ def test_complete_customer_procurement_workflow_and_responsive_layout(live_serve
         assert overflow_desktop is False
 
         # 3. Navigate to Products & Import a product CSV (including non-happy-path validation preview)
-        page.get_by_role("button", name="Products & SKUs").click()
+        page.get_by_role("button", name="Products", exact=True).click()
         page.get_by_role("button", name="Import CSV").click()
         page.get_by_role("button", name="Validate & Preview Rows").click()
         page.get_by_text("Validation Preview: 3 valid").wait_for(timeout=10_000)
@@ -111,7 +113,7 @@ def test_complete_customer_procurement_workflow_and_responsive_layout(live_serve
 
         # 8. Verify historical price changes & audit trail modal on seeded SKU 00048210
         page.get_by_label("View price history for SKU 00048210").click()
-        page.get_by_text("Comparable Verified Price Trajectory (EUR)").wait_for(timeout=10_000)
+        page.get_by_role("heading", name="Verified price history (EUR)").wait_for(timeout=10_000)
         page.get_by_role("button", name="Close dialog").click()
 
         # 5, 6 & 7. Start a monitoring run in Paced Live Step Mode, inspect live progress, and review outcomes
@@ -133,7 +135,7 @@ def test_complete_customer_procurement_workflow_and_responsive_layout(live_serve
         page.get_by_text("Afternoon Nordic Fastener Check").wait_for(timeout=10_000)
 
         # 10. Generate and download CSV and Excel exports
-        page.get_by_role("button", name="Exports (.xlsx / .csv)").click()
+        page.get_by_role("button", name="Exports", exact=True).click()
         page.get_by_role("button", name="Generate Excel (.xlsx)").click()
         page.get_by_text(".XLSX").first.wait_for(timeout=10_000)
         page.get_by_role("button", name="Generate UTF-8 BOM (.csv)").click()
@@ -146,7 +148,7 @@ def test_complete_customer_procurement_workflow_and_responsive_layout(live_serve
         assert len(list(export_dir.glob("pricewatch_snapshot_*"))) >= 2
 
         # 11 & 12. Inspect Access Diagnostics & generate a sample feasibility report
-        page.get_by_role("button", name="Access Diagnostics").click()
+        page.get_by_role("button", name="Diagnostics", exact=True).click()
         assert page.get_by_text("UNVERIFIED").first.is_visible()
         page.get_by_role("button", name="Generate Feasibility Report").click()
         page.get_by_label("Generated feasibility report").wait_for(timeout=10_000)
@@ -155,7 +157,7 @@ def test_complete_customer_procurement_workflow_and_responsive_layout(live_serve
 
         # Test smaller viewport (960x768) for responsive layout without horizontal overflow
         page.set_viewport_size({"width": 960, "height": 768})
-        page.get_by_role("button", name="Products & SKUs").click()
+        page.get_by_role("button", name="Products", exact=True).click()
         page.wait_for_timeout(200)
         overflow_compact = page.evaluate(
             "document.documentElement.scrollWidth > window.innerWidth"

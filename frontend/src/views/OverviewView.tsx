@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowRight, Play, ShieldAlert } from 'lucide-react';
+import { AlertTriangle, Play, ShieldAlert } from 'lucide-react';
 import type { DashboardPayload, NavTab } from '../types';
 import { formatExactMoney, formatUtcTimestamp } from '../utils/format';
 import { StatusBadge } from '../components/StatusBadge';
@@ -24,19 +24,15 @@ export function OverviewView({
     <>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Procurement Price Integrity Overview</h1>
-          <p className="page-desc">
-            Verified comparable supplier pricing, quarantined variant/pack mismatches, and circuit-breaker
-            compliance posture across active B2B catalogs.
-          </p>
+          <h1 className="page-title">Price Overview</h1>
         </div>
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+        <div className="overview-actions">
           <button
             type="button"
             className="btn"
             onClick={() => onNavigate('exports')}
           >
-            Export Ledger (.xlsx / .csv)
+            Export prices
           </button>
           <button
             type="button"
@@ -45,52 +41,52 @@ export function OverviewView({
             onClick={onStartQuickRun}
           >
             <Play size={14} aria-hidden="true" />
-            {runningNow ? 'Monitoring Run Active…' : 'Run Monitoring Check'}
+            {runningNow ? 'Monitoring Run Active…' : 'Check all SKUs'}
           </button>
         </div>
       </div>
 
-      <section className="kpi-grid" aria-label="Key procurement indicators">
-        <div className="kpi-card">
-          <span className="kpi-label">Tracked Active SKUs</span>
-          <span className="kpi-value">{kpis.active_products}</span>
-          <span className="kpi-meta">{kpis.verified_products} with verified baseline price</span>
-        </div>
-        <div className="kpi-card">
-          <span className="kpi-label">Fresh Verified Prices</span>
-          <span className="kpi-value" style={{ color: 'var(--status-ok-fg)' }}>
-            {kpis.verified_fresh_products}
-          </span>
-          <span className="kpi-meta">Within configured SLA window (&le;&nbsp;24h)</span>
-        </div>
-        <div className="kpi-card">
-          <span className="kpi-label">Quarantined / Action Needed</span>
-          <span
-            className="kpi-value"
-            style={{ color: kpis.issue_products > 0 ? 'var(--status-warn-fg)' : 'var(--ink-primary)' }}
-          >
-            {kpis.issue_products}
-          </span>
-          <span className="kpi-meta">
-            {kpis.stale_products} stale · Last verified prices preserved intact
-          </span>
-        </div>
-        <div className="kpi-card">
-          <span className="kpi-label">Immutable Price Observations</span>
-          <span className="kpi-value">{kpis.total_observations}</span>
-          <span className="kpi-meta">Append-only comparable B2B audit trail</span>
-        </div>
+      <section aria-label="Key procurement indicators">
+        <dl className="kpi-grid">
+          <div className="kpi-card">
+            <dt className="kpi-label">Active SKUs</dt>
+            <dd className="kpi-value">{kpis.active_products}</dd>
+            <dd className="kpi-meta">{kpis.verified_products} with verified baseline price</dd>
+          </div>
+          <div className="kpi-card">
+            <dt className="kpi-label">Fresh prices</dt>
+            <dd className="kpi-value" style={{ color: 'var(--status-ok-fg)' }}>
+              {kpis.verified_fresh_products}
+            </dd>
+            <dd className="kpi-meta">Verified within 24h</dd>
+          </div>
+          <div className="kpi-card">
+            <dt className="kpi-label">Need review</dt>
+            <dd
+              className="kpi-value"
+              style={{ color: kpis.issue_products > 0 ? 'var(--status-warn-fg)' : 'var(--ink-primary)' }}
+            >
+              {kpis.issue_products}
+            </dd>
+            <dd className="kpi-meta">
+              {kpis.stale_products} stale
+            </dd>
+          </div>
+          <div className="kpi-card">
+            <dt className="kpi-label">Price observations</dt>
+            <dd className="kpi-value">{kpis.total_observations}</dd>
+          </div>
+        </dl>
       </section>
 
       <div className="two-col-grid">
         <section className="panel" aria-labelledby="alerts-heading">
           <div className="panel-header">
             <h2 id="alerts-heading" className="panel-title">
-              Recent Comparable Price Movements
+              Recent price changes
             </h2>
             <button type="button" className="btn btn-sm" onClick={() => onNavigate('products')}>
-              View All SKUs
-              <ArrowRight size={13} aria-hidden="true" />
+              View products
             </button>
           </div>
           <div
@@ -114,7 +110,7 @@ export function OverviewView({
                 {recent_alerts.length === 0 ? (
                   <tr>
                     <td colSpan={6} style={{ color: 'var(--ink-muted)', padding: '18px 12px' }}>
-                      No verified comparable price movements have exceeded the alert threshold yet.
+                      No price changes above the alert threshold.
                     </td>
                   </tr>
                 ) : (
@@ -162,30 +158,19 @@ export function OverviewView({
         <section className="panel" aria-labelledby="supplier-posture-heading">
           <div className="panel-header">
             <h2 id="supplier-posture-heading" className="panel-title">
-              Supplier Source Health &amp; Circuit Breakers
+              Supplier status
             </h2>
             <button type="button" className="btn btn-sm" onClick={() => onNavigate('diagnostics')}>
               Access Diagnostics
             </button>
           </div>
-          <div className="panel-body" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <ul className="supplier-health-list" role="list">
             {suppliers.map((sup) => {
               const isOpen = sup.circuit_state === 'OPEN';
               return (
-                <div
-                  key={sup.supplier_key}
-                  style={{
-                    padding: '10px 12px',
-                    borderRadius: 'var(--radius-md)',
-                    border: `1px solid ${isOpen ? 'var(--status-err-border)' : 'var(--border-subtle)'}`,
-                    backgroundColor: isOpen ? '#FFFDFD' : '#FAFBFD',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '5px',
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'center' }}>
-                    <strong style={{ fontSize: '13px' }}>{sup.supplier_name}</strong>
+                <li key={sup.supplier_key}>
+                  <div className="supplier-health-heading">
+                    <strong>{sup.supplier_name}</strong>
                     <span className={`badge ${isOpen ? 'badge-err' : 'badge-ok'}`}>
                       {isOpen ? (
                         <>
@@ -197,33 +182,31 @@ export function OverviewView({
                       )}
                     </span>
                   </div>
-                  <div style={{ fontSize: '11.8px', color: 'var(--ink-secondary)', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                  <div className="supplier-health-meta">
                     <span className="mono">{sup.access_classification}</span>
-                    <span>·</span>
                     <span>{sup.validation_state}</span>
-                    <span>·</span>
                     <span className="mono">{sup.rate_limit_rpm}&nbsp;RPM</span>
                   </div>
                   {sup.trip_reason ? (
-                    <div style={{ fontSize: '11.5px', color: 'var(--status-err-fg)', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    <div className="supplier-health-reason">
                       <AlertTriangle size={12} aria-hidden="true" />
                       <span>{sup.trip_reason}</span>
                     </div>
                   ) : null}
-                </div>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </section>
       </div>
 
       <section className="panel" aria-labelledby="recent-runs-heading">
         <div className="panel-header">
           <h2 id="recent-runs-heading" className="panel-title">
-            Recent Monitoring Runs
+            Recent runs
           </h2>
           <button type="button" className="btn btn-sm" onClick={() => onNavigate('runs')}>
-            Open Run Inspector
+            View runs
           </button>
         </div>
         <div tabIndex={0} role="region" aria-labelledby="recent-runs-heading" className="table-wrapper">

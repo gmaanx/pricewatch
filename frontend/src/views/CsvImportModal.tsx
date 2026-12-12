@@ -85,9 +85,9 @@ export function CsvImportModal({ open, onClose, onImported }: CsvImportModalProp
         </>
       }
     >
-      <div className="callout callout-info">
-        <strong>Leading-Zero &amp; Column Mapping Protection</strong>
-        <span>
+      <details className="help-note">
+        <summary>CSV format and accepted columns</summary>
+        <p>
           SKUs and GTINs (e.g., <code className="mono">00039100</code>) are parsed strictly as exact strings.
           Recognized headers: <code className="mono">supplier_sku</code>, <code className="mono">buyer_sku</code>,{' '}
           <code className="mono">gtin</code>, <code className="mono">name</code>,{' '}
@@ -95,8 +95,8 @@ export function CsvImportModal({ open, onClose, onImported }: CsvImportModalProp
           <code className="mono">base_uom</code>, <code className="mono">reference_quantity</code>,{' '}
           <code className="mono">currency</code>, <code className="mono">tax_basis</code>,{' '}
           <code className="mono">variants</code>.
-        </span>
-      </div>
+        </p>
+      </details>
 
       {errorMsg ? (
         <div className="callout callout-warn" role="alert">
@@ -105,14 +105,13 @@ export function CsvImportModal({ open, onClose, onImported }: CsvImportModalProp
       ) : null}
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-        <label htmlFor="csv-upload-input" className="btn btn-sm" style={{ cursor: 'pointer' }}>
+        <label htmlFor="csv-upload-input" className="btn btn-sm file-picker">
           <Upload size={13} aria-hidden="true" />
           Choose Local .CSV File
           <input
             id="csv-upload-input"
             type="file"
             accept=".csv,text/csv"
-            style={{ display: 'none' }}
             onChange={handleFileUpload}
           />
         </label>

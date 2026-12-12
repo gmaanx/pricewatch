@@ -19,10 +19,10 @@ interface ProductsViewProps {
 }
 
 const FILTER_TABS = [
-  { key: 'ACTIVE', label: 'Active Catalog' },
+  { key: 'ACTIVE', label: 'Active' },
   { key: 'VERIFIED', label: 'Verified' },
-  { key: 'ISSUES', label: 'Quarantined / Blocked' },
-  { key: 'STALE', label: 'Stale (> SLA)' },
+  { key: 'ISSUES', label: 'Needs review' },
+  { key: 'STALE', label: 'Stale' },
   { key: 'ARCHIVED', label: 'Archived' },
 ];
 
@@ -58,11 +58,7 @@ export function ProductsView({
     <>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Tracked Supplier Catalog &amp; Comparability Specs</h1>
-          <p className="page-desc">
-            Exact leading-zero SKUs, variant attributes, orderable pack quantities, and reference tier
-            volumes. Failed or mismatched checks quarantine safely without overwriting verified prices.
-          </p>
+          <h1 className="page-title">Products</h1>
         </div>
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
           <button type="button" className="btn" onClick={onOpenCsvImport}>
@@ -104,7 +100,7 @@ export function ProductsView({
               value={supplierFilter ?? ''}
               onChange={(e) => onSupplierFilterChange(e.target.value ? Number(e.target.value) : null)}
             >
-              <option value="">All Configured Suppliers</option>
+              <option value="">All suppliers</option>
               {suppliers.map((s) => (
                 <option key={s.id} value={s.id}>
                   {s.supplier_name}
@@ -135,21 +131,21 @@ export function ProductsView({
         </div>
 
         <h2 id="catalog-table-heading" style={{ position: 'absolute', left: '-9999px' }}>
-          Tracked B2B Products Table
+          Tracked products
         </h2>
 
         <div tabIndex={0} role="region" aria-labelledby="catalog-table-heading" className="table-wrapper">
-          <table className="ledger-table">
+          <table className="ledger-table catalog-table">
             <thead>
               <tr>
                 <th>Supplier SKU</th>
-                <th>Product &amp; Variant Spec</th>
+                <th>Product and variant</th>
                 <th>Supplier</th>
-                <th>Pack / Tier Basis</th>
+                <th>Pack and tier</th>
                 <th className="num">Last Verified Price</th>
                 <th className="num">Unit Price</th>
                 <th className="num">Delta</th>
-                <th>Latest Check Status</th>
+                <th>Last check</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -157,7 +153,7 @@ export function ProductsView({
               {visibleProducts.length === 0 ? (
                 <tr>
                   <td colSpan={9} style={{ padding: '24px 16px', color: 'var(--ink-secondary)' }}>
-                    No tracked products match the current filter. Import a CSV or add a product SKU to start monitoring.
+                    No products match these filters.
                   </td>
                 </tr>
               ) : (
@@ -245,7 +241,7 @@ export function ProductsView({
                         ) : null}
                       </td>
                       <td>
-                        <div style={{ display: 'flex', gap: '5px' }}>
+                        <div className="catalog-row-actions">
                           <button
                             type="button"
                             className="btn btn-sm"

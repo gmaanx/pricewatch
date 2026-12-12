@@ -30,11 +30,7 @@ export function ExportsView({ exportsList, onGenerateExport }: ExportsViewProps)
     <>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Procurement Spreadsheet &amp; CSV Export Center</h1>
-          <p className="page-desc">
-            Atomic OpenPyXL (.xlsx) workbooks and UTF-8-BOM (.csv) exports with exact Decimal precision,
-            formula-injection neutralization, and strict null-versus-zero price fidelity.
-          </p>
+          <h1 className="page-title">Exports</h1>
         </div>
         <label
           style={{
@@ -50,21 +46,18 @@ export function ExportsView({ exportsList, onGenerateExport }: ExportsViewProps)
             checked={includeArchived}
             onChange={(e) => setIncludeArchived(e.target.checked)}
           />
-          Include archived SKUs &amp; historical records
+          Include archived SKUs
         </label>
       </div>
 
-      <div className="two-col-grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
+      <div className="two-col-grid export-grid">
         <section className="panel">
           <div className="panel-header">
-            <h2 className="panel-title">Current Verified Catalog Snapshot</h2>
-            <span className="badge badge-ok">Recommended for Buyers</span>
+            <h2 className="panel-title">Catalog snapshot</h2>
           </div>
           <div className="panel-body" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <p style={{ fontSize: '13px', color: 'var(--ink-secondary)' }}>
-              One row per tracked SKU with exact <code className="mono">supplier_sku</code>,{' '}
-              <code className="mono">gtin</code>, pack/tier basis, separate ISO-4217 currency column,
-              last verified price, percentage change, and staleness status.
+              Latest verified price per SKU.
             </p>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               <button
@@ -91,13 +84,11 @@ export function ExportsView({ exportsList, onGenerateExport }: ExportsViewProps)
 
         <section className="panel">
           <div className="panel-header">
-            <h2 className="panel-title">Full Append-Only Observation History</h2>
-            <span className="badge badge-neutral">Audit &amp; ERP BI</span>
+            <h2 className="panel-title">Price history</h2>
           </div>
           <div className="panel-body" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <p style={{ fontSize: '13px', color: 'var(--ink-secondary)' }}>
-              Complete immutable ledger of every verified price observation across time, including
-              applied tier minimum quantities, comparability keys, and raw source price evidence.
+              All verified observations and their source evidence.
             </p>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               <button
@@ -123,23 +114,17 @@ export function ExportsView({ exportsList, onGenerateExport }: ExportsViewProps)
         </section>
       </div>
 
-      <div className="callout callout-info">
-        <strong>Important Excel Guidance: Native .XLSX vs Double-Clicking Raw .CSV Files</strong>
-        <span>
-          When opening a raw <code className="mono">.csv</code> directly in Microsoft Excel, Excel runs
-          automatic type inference that converts digit-only SKUs (<code className="mono">00048210</code>)
-          and GTINs (<code className="mono">04006381333931</code>) into numbers, stripping leading zeros
-          or displaying scientific notation. PriceWatch’s native <strong>OpenPyXL .xlsx export</strong>{' '}
-          explicitly writes identifier cells with Excel’s <code className="mono">@</code> Text cell type
-          so leading zeros are preserved automatically. If using <code className="mono">.csv</code>,
-          import via Excel <em>Data &rarr; From Text/CSV</em> with identifier columns set to Text.
-        </span>
-      </div>
+      <details className="help-note">
+        <summary>Keep leading zeros in Excel</summary>
+        <p>
+          XLSX preserves SKU and GTIN zeros. For CSV, use Data &rarr; From Text/CSV and set those columns to Text.
+        </p>
+      </details>
 
       <section className="panel" aria-labelledby="generated-exports-heading">
         <div className="panel-header">
           <h2 id="generated-exports-heading" className="panel-title">
-            Generated Export Files ({exportsList.length})
+            Export files ({exportsList.length})
           </h2>
         </div>
         <div tabIndex={0} role="region" aria-labelledby="generated-exports-heading" className="table-wrapper">
@@ -159,8 +144,7 @@ export function ExportsView({ exportsList, onGenerateExport }: ExportsViewProps)
               {exportsList.length === 0 ? (
                 <tr>
                   <td colSpan={7} style={{ padding: '18px 14px', color: 'var(--ink-muted)' }}>
-                    No export files generated in this workspace yet. Use the buttons above to generate an
-                    atomic .xlsx or .csv file.
+                    No exports yet.
                   </td>
                 </tr>
               ) : (

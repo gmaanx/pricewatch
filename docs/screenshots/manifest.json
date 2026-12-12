@@ -5,21 +5,21 @@
     {
       "file": "docs/screenshots/01-overview-dashboard.png",
       "title": "Overview Dashboard \u2014 Price Integrity KPIs, Alerts & Supplier Circuit Breakers",
-      "size_kb": 186.3,
+      "size_kb": 157.3,
       "proposal_score": 98,
       "rationale": "Shows executive procurement value at a glance: verified price alerts, circuit-breaker protections, and explicit Demo Mode disclosure."
     },
     {
       "file": "docs/screenshots/02-product-management.png",
       "title": "Tracked Supplier Catalog \u2014 Leading-Zero SKUs, Variants, Pack/Tier Basis & Quarantines",
-      "size_kb": 171.7,
+      "size_kb": 156.2,
       "proposal_score": 96,
       "rationale": "Demonstrates exact leading-zero SKUs, variant chips, pack/reference tier quantities, and quarantined pack/variant mismatches preserving prior prices."
     },
     {
       "file": "docs/screenshots/08-access-diagnostics.png",
       "title": "Access Diagnostics, Circuit Breakers & Technical Feasibility Report",
-      "size_kb": 148.8,
+      "size_kb": 102.5,
       "proposal_score": 95,
       "rationale": "Directly addresses B2B portal compliance, zero-bypass policy, and client onboarding readiness."
     }
@@ -28,63 +28,63 @@
     {
       "file": "docs/screenshots/01-overview-dashboard.png",
       "title": "Overview Dashboard \u2014 Price Integrity KPIs, Alerts & Supplier Circuit Breakers",
-      "size_kb": 186.3,
+      "size_kb": 157.3,
       "proposal_score": 98,
       "rationale": "Shows executive procurement value at a glance: verified price alerts, circuit-breaker protections, and explicit Demo Mode disclosure."
     },
     {
       "file": "docs/screenshots/02-product-management.png",
       "title": "Tracked Supplier Catalog \u2014 Leading-Zero SKUs, Variants, Pack/Tier Basis & Quarantines",
-      "size_kb": 171.7,
+      "size_kb": 156.2,
       "proposal_score": 96,
       "rationale": "Demonstrates exact leading-zero SKUs, variant chips, pack/reference tier quantities, and quarantined pack/variant mismatches preserving prior prices."
     },
     {
       "file": "docs/screenshots/03-csv-import-preview.png",
       "title": "Procurement CSV Import & Pre-Commit Validation Preview",
-      "size_kb": 195.0,
+      "size_kb": 170.5,
       "proposal_score": 86,
       "rationale": "Highlights zero-friction CSV onboarding for non-technical buyers with leading-zero SKU validation."
     },
     {
       "file": "docs/screenshots/04-product-price-history.png",
       "title": "Comparable Price History Chart & Raw Evidence Audit Trail",
-      "size_kb": 154.6,
+      "size_kb": 149.6,
       "proposal_score": 91,
       "rationale": "Illustrates comparable historical price trending and raw retrieval audit trail."
     },
     {
       "file": "docs/screenshots/05-active-monitoring-run.png",
       "title": "Active Monitoring Run \u2014 Live Progress Telemetry & Cooperative Cancel Control",
-      "size_kb": 122.9,
+      "size_kb": 92.8,
       "proposal_score": 88,
       "rationale": "Shows bounded async execution in flight with real-time progress bar and Cancel Run safeguard."
     },
     {
       "file": "docs/screenshots/06-completed-monitoring-run.png",
       "title": "Completed Monitoring Run \u2014 Item-by-Item Verified, Quarantined & Halted Outcomes",
-      "size_kb": 138.7,
+      "size_kb": 114.6,
       "proposal_score": 94,
       "rationale": "Proves failed/mismatched retrievals isolate cleanly and preserve last verified baseline prices."
     },
     {
       "file": "docs/screenshots/07-scheduler.png",
       "title": "SQLite-Persisted Recurring Procurement Schedules",
-      "size_kb": 84.8,
+      "size_kb": 57.0,
       "proposal_score": 84,
       "rationale": "Shows simple cadence management and restart-persistent scheduling."
     },
     {
       "file": "docs/screenshots/08-access-diagnostics.png",
       "title": "Access Diagnostics, Circuit Breakers & Technical Feasibility Report",
-      "size_kb": 148.8,
+      "size_kb": 102.5,
       "proposal_score": 95,
       "rationale": "Directly addresses B2B portal compliance, zero-bypass policy, and client onboarding readiness."
     },
     {
       "file": "docs/screenshots/09-export-management.png",
       "title": "Spreadsheet & CSV Export Center \u2014 OpenPyXL Text-Typed SKUs & CSV Guidance",
-      "size_kb": 153.8,
+      "size_kb": 86.1,
       "proposal_score": 90,
       "rationale": "Demonstrates atomic OpenPyXL .xlsx and UTF-8-BOM .csv exports with explicit Excel leading-zero guidance."
     }

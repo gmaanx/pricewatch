@@ -58,29 +58,20 @@ export function SchedulerView({
     <>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Recurring Monitoring Schedules</h1>
-          <p className="page-desc">
-            SQLite-persisted recurring checks that survive service restarts, enforce conservative supplier
-            rate limits, and defer automatically if an active run is already executing.
-          </p>
+          <h1 className="page-title">Schedules</h1>
         </div>
       </div>
 
       <section className="panel" aria-labelledby="new-schedule-heading">
         <div className="panel-header">
           <h2 id="new-schedule-heading" className="panel-title">
-            Create Recurring Procurement Schedule
+            New schedule
           </h2>
         </div>
         <div className="panel-body">
           <form
             onSubmit={handleSubmit}
-            style={{
-              display: 'grid',
-              gridTemplateColumns: '1.5fr 1fr 1fr auto',
-              gap: '12px',
-              alignItems: 'end',
-            }}
+            className="form-toolbar"
           >
             <div className="field">
               <label htmlFor="sched-name">Schedule Label</label>
@@ -113,14 +104,14 @@ export function SchedulerView({
             </div>
 
             <div className="field">
-              <label htmlFor="sched-supplier">Supplier Scope</label>
+              <label htmlFor="sched-supplier">Supplier</label>
               <select
                 id="sched-supplier"
                 className="select"
                 value={supplierId ?? ''}
                 onChange={(e) => setSupplierId(e.target.value ? Number(e.target.value) : null)}
               >
-                <option value="">All Active Suppliers</option>
+                <option value="">All suppliers</option>
                 {suppliers.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.supplier_name}
@@ -140,7 +131,7 @@ export function SchedulerView({
       <section className="panel" aria-labelledby="schedules-table-heading">
         <div className="panel-header">
           <h2 id="schedules-table-heading" className="panel-title">
-            Configured Recurring Schedules ({schedules.length})
+            Saved schedules ({schedules.length})
           </h2>
         </div>
         <div tabIndex={0} role="region" aria-labelledby="schedules-table-heading" className="table-wrapper">
@@ -148,7 +139,7 @@ export function SchedulerView({
             <thead>
               <tr>
                 <th>Schedule Name</th>
-                <th>Supplier Scope</th>
+                <th>Supplier</th>
                 <th>Cadence</th>
                 <th>State</th>
                 <th>Last Executed</th>

@@ -66,7 +66,7 @@ export function PriceHistoryChart({ observations, currency }: PriceHistoryChartP
                 x2={width - padRight}
                 y1={y}
                 y2={y}
-                stroke="#E2E8F0"
+                stroke="var(--border-strong)"
                 strokeDasharray="3 3"
               />
               <text
@@ -75,7 +75,7 @@ export function PriceHistoryChart({ observations, currency }: PriceHistoryChartP
                 textAnchor="end"
                 fontSize="11"
                 fontFamily="IBM Plex Mono, monospace"
-                fill="#6B7280"
+                fill="var(--ink-muted)"
               >
                 {tick.toFixed(2)}
               </text>
@@ -83,7 +83,7 @@ export function PriceHistoryChart({ observations, currency }: PriceHistoryChartP
           );
         })}
 
-        <path d={pathPoints} fill="none" stroke="#0F4C81" strokeWidth="2.4" />
+        <path d={pathPoints} fill="none" stroke="var(--status-warn-fg)" strokeWidth="2.4" />
 
         {observations.map((obs, idx) => {
           const cx = toX(idx);
@@ -97,7 +97,7 @@ export function PriceHistoryChart({ observations, currency }: PriceHistoryChartP
 
           return (
             <g key={obs.id}>
-              <circle cx={cx} cy={cy} r="4.2" fill="#FFFFFF" stroke="#0F4C81" strokeWidth="2.2" />
+              <circle cx={cx} cy={cy} r="4.2" fill="var(--bg-surface)" stroke="var(--status-warn-fg)" strokeWidth="2.2" />
               {showLabel ? (
                 <text
                   x={cx}
@@ -105,7 +105,7 @@ export function PriceHistoryChart({ observations, currency }: PriceHistoryChartP
                   textAnchor="middle"
                   fontSize="10.5"
                   fontFamily="IBM Plex Mono, monospace"
-                  fill="#4B5563"
+                  fill="var(--ink-secondary)"
                 >
                   {shortDate}
                 </text>

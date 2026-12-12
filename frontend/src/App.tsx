@@ -33,6 +33,14 @@ import { DiagnosticsView } from './views/DiagnosticsView';
 import { ExportsView } from './views/ExportsView';
 
 const VALID_TABS: NavTab[] = ['overview', 'products', 'runs', 'schedules', 'diagnostics', 'exports'];
+const NAV_ITEMS = [
+  { tab: 'overview', label: 'Overview', icon: LayoutDashboard },
+  { tab: 'products', label: 'Products', icon: PackageSearch },
+  { tab: 'runs', label: 'Monitoring Runs', icon: Activity },
+  { tab: 'schedules', label: 'Schedules', icon: CalendarClock },
+  { tab: 'diagnostics', label: 'Diagnostics', icon: ShieldCheck },
+  { tab: 'exports', label: 'Exports', icon: Download },
+] as const;
 
 function readTabFromUrl(): NavTab {
   const sp = new URLSearchParams(window.location.search);
@@ -207,247 +215,173 @@ export function App() {
         Skip to main workspace
       </a>
 
-      <aside className="sidebar" aria-label="Primary navigation">
-        <div className="brand-lockup">
-          <span className="brand-mark" translate="no">
-            PW
-          </span>
-          <div>
-            <div className="brand-title" translate="no">
-              PriceWatch
-            </div>
-            <div className="brand-subtitle">B2B Price Integrity</div>
+      <header className="topbar">
+        <div className="titlebar">
+          <div className="brand-lockup" translate="no">
+            <Activity className="brand-mark" size={26} aria-hidden="true" />
+            <span>PriceWatch</span>
           </div>
-        </div>
-
-        <nav className="nav-list">
-          <button
-            type="button"
-            className={`nav-item ${activeTab === 'overview' ? 'active' : ''}`}
-            onClick={() => navigateTab('overview')}
-          >
-            <span className="nav-item-left">
-              <LayoutDashboard size={15} aria-hidden="true" />
-              Overview
-            </span>
-          </button>
-
-          <button
-            type="button"
-            className={`nav-item ${activeTab === 'products' ? 'active' : ''}`}
-            onClick={() => navigateTab('products')}
-          >
-            <span className="nav-item-left">
-              <PackageSearch size={15} aria-hidden="true" />
-              Products &amp; SKUs
-            </span>
-            {dashboard ? <span className="nav-count">{dashboard.kpis.active_products}</span> : null}
-          </button>
-
-          <button
-            type="button"
-            className={`nav-item ${activeTab === 'runs' ? 'active' : ''}`}
-            onClick={() => navigateTab('runs')}
-          >
-            <span className="nav-item-left">
-              <Activity size={15} aria-hidden="true" />
-              Monitoring Runs
-            </span>
-            {activeRun ? <span className="nav-count">LIVE</span> : null}
-          </button>
-
-          <button
-            type="button"
-            className={`nav-item ${activeTab === 'schedules' ? 'active' : ''}`}
-            onClick={() => navigateTab('schedules')}
-          >
-            <span className="nav-item-left">
-              <CalendarClock size={15} aria-hidden="true" />
-              Schedules
-            </span>
-            <span className="nav-count">{schedules.filter((s) => s.is_enabled).length}</span>
-          </button>
-
-          <button
-            type="button"
-            className={`nav-item ${activeTab === 'diagnostics' ? 'active' : ''}`}
-            onClick={() => navigateTab('diagnostics')}
-          >
-            <span className="nav-item-left">
-              <ShieldCheck size={15} aria-hidden="true" />
-              Access Diagnostics
-            </span>
-          </button>
-
-          <button
-            type="button"
-            className={`nav-item ${activeTab === 'exports' ? 'active' : ''}`}
-            onClick={() => navigateTab('exports')}
-          >
-            <span className="nav-item-left">
-              <Download size={15} aria-hidden="true" />
-              Exports (.xlsx / .csv)
-            </span>
-            {exportsList.length > 0 ? <span className="nav-count">{exportsList.length}</span> : null}
-          </button>
-        </nav>
-
-        <div className="sidebar-footer">
-          <div>SQLite WAL · Decimal Exactness</div>
-          <div>Zero-Bypass Authorized Policy</div>
-        </div>
-      </aside>
-
-      <div className="workspace">
-        <header className="topbar">
           <div className="demo-banner-pill">
             <FlaskConical size={14} aria-hidden="true" />
-            <span>
-              <strong>Demo Mode Active:</strong> Simulated B2B supplier responses · Client production
-              portal remains unverified pending authorized credentials
-            </span>
+            <span>Demo Mode · Simulated data</span>
           </div>
-
           <div className="topbar-actions">
             <button type="button" className="btn btn-sm" onClick={handleResetDemo}>
-              <RefreshCw size={13} aria-hidden="true" />
-              Reload Demo Dataset
+              <RefreshCw size={14} aria-hidden="true" />
+              Reset demo
             </button>
+            {activeTab !== 'overview' && activeTab !== 'runs' ? (
+              <button
+                type="button"
+                className="btn btn-sm"
+                disabled={Boolean(activeRun)}
+                onClick={() => void handleStartRun(null, 120)}
+              >
+                <Play size={14} aria-hidden="true" />
+                {activeRun ? 'Run active…' : 'Check all SKUs'}
+              </button>
+            ) : null}
+          </div>
+        </div>
+        <nav className="nav-list" aria-label="Primary navigation">
+          {NAV_ITEMS.map(({ tab, label, icon: Icon }) => (
             <button
+              key={tab}
               type="button"
-              className="btn btn-primary btn-sm"
-              disabled={Boolean(activeRun)}
-              onClick={() => void handleStartRun(null, 120)}
+              className="nav-item"
+              aria-current={activeTab === tab ? 'page' : undefined}
+              onClick={() => navigateTab(tab)}
             >
-              <Play size={13} aria-hidden="true" />
-              {activeRun ? 'Run Active…' : 'Quick Check All SKUs'}
+              <Icon size={16} aria-hidden="true" />
+              {label}
+              {tab === 'runs' && activeRun ? <span className="nav-live">Live</span> : null}
+            </button>
+          ))}
+        </nav>
+      </header>
+
+      <main id="main-workspace" className="main-content">
+        {notice ? (
+          <div className="toast-banner" role="status" aria-live="polite">
+            <span>{notice}</span>
+            <button type="button" className="btn btn-sm" onClick={() => setNotice(null)}>
+              Dismiss
             </button>
           </div>
-        </header>
+        ) : null}
 
-        <main id="main-workspace" className="main-content">
-          {notice ? (
-            <div className="toast-banner" role="status" aria-live="polite">
-              <span>{notice}</span>
-              <button type="button" className="btn btn-sm" onClick={() => setNotice(null)}>
-                Dismiss
-              </button>
-            </div>
-          ) : null}
+        {loadingError ? (
+          <div className="callout callout-warn" role="alert">
+            <strong>API Connection Error:</strong> {loadingError}
+          </div>
+        ) : null}
 
-          {loadingError ? (
-            <div className="callout callout-warn" role="alert">
-              <strong>API Connection Error:</strong> {loadingError}
-            </div>
-          ) : null}
+        {activeTab === 'overview' && dashboard ? (
+          <OverviewView
+            dashboard={dashboard}
+            onNavigate={navigateTab}
+            onInspectProduct={(pid) => void handleOpenHistory(pid)}
+            onStartQuickRun={() => void handleStartRun(null, 120)}
+            runningNow={Boolean(activeRun)}
+          />
+        ) : null}
 
-          {activeTab === 'overview' && dashboard ? (
-            <OverviewView
-              dashboard={dashboard}
-              onNavigate={navigateTab}
-              onInspectProduct={(pid) => void handleOpenHistory(pid)}
-              onStartQuickRun={() => void handleStartRun(null, 120)}
-              runningNow={Boolean(activeRun)}
-            />
-          ) : null}
+        {activeTab === 'products' ? (
+          <ProductsView
+            products={products}
+            suppliers={suppliers}
+            statusFilter={productStatusFilter}
+            onStatusFilterChange={setProductStatusFilter}
+            supplierFilter={productSupplierFilter}
+            onSupplierFilterChange={setProductSupplierFilter}
+            onOpenAdd={() => {
+              setEditingProduct(null);
+              setProductModalOpen(true);
+            }}
+            onOpenEdit={(prod) => {
+              setEditingProduct(prod);
+              setProductModalOpen(true);
+            }}
+            onOpenCsvImport={() => setCsvModalOpen(true)}
+            onOpenHistory={(pid) => void handleOpenHistory(pid)}
+            onToggleArchive={(prod) => void handleToggleArchive(prod)}
+          />
+        ) : null}
 
-          {activeTab === 'products' ? (
-            <ProductsView
-              products={products}
-              suppliers={suppliers}
-              statusFilter={productStatusFilter}
-              onStatusFilterChange={setProductStatusFilter}
-              supplierFilter={productSupplierFilter}
-              onSupplierFilterChange={setProductSupplierFilter}
-              onOpenAdd={() => {
-                setEditingProduct(null);
-                setProductModalOpen(true);
-              }}
-              onOpenEdit={(prod) => {
-                setEditingProduct(prod);
-                setProductModalOpen(true);
-              }}
-              onOpenCsvImport={() => setCsvModalOpen(true)}
-              onOpenHistory={(pid) => void handleOpenHistory(pid)}
-              onToggleArchive={(prod) => void handleToggleArchive(prod)}
-            />
-          ) : null}
+        {activeTab === 'runs' ? (
+          <RunsView
+            runs={runs}
+            selectedRunDetail={selectedRunDetail}
+            suppliers={suppliers}
+            onSelectRun={async (rid) => {
+              const detail = await api.getRunDetail(rid);
+              setSelectedRunDetail(detail);
+            }}
+            onStartRun={handleStartRun}
+            onCancelRun={async (rid) => {
+              await api.cancelRun(rid);
+              setNotice(`Requested cooperative cancellation for Run #${rid}.`);
+            }}
+          />
+        ) : null}
 
-          {activeTab === 'runs' ? (
-            <RunsView
-              runs={runs}
-              selectedRunDetail={selectedRunDetail}
-              suppliers={suppliers}
-              onSelectRun={async (rid) => {
-                const detail = await api.getRunDetail(rid);
-                setSelectedRunDetail(detail);
-              }}
-              onStartRun={handleStartRun}
-              onCancelRun={async (rid) => {
-                await api.cancelRun(rid);
-                setNotice(`Requested cooperative cancellation for Run #${rid}.`);
-              }}
-            />
-          ) : null}
+        {activeTab === 'schedules' ? (
+          <SchedulerView
+            schedules={schedules}
+            suppliers={suppliers}
+            onCreate={async (payload) => {
+              await api.createSchedule(payload);
+              setNotice(`Saved recurring schedule “${payload.name}”.`);
+              await refreshCore();
+            }}
+            onToggle={async (sc) => {
+              await api.updateSchedule(sc.id, { is_enabled: !sc.is_enabled });
+              setNotice(`${sc.is_enabled ? 'Paused' : 'Enabled'} schedule “${sc.name}”.`);
+              await refreshCore();
+            }}
+            onDelete={async (id) => {
+              await api.deleteSchedule(id);
+              setNotice('Removed recurring schedule.');
+              await refreshCore();
+            }}
+          />
+        ) : null}
 
-          {activeTab === 'schedules' ? (
-            <SchedulerView
-              schedules={schedules}
-              suppliers={suppliers}
-              onCreate={async (payload) => {
-                await api.createSchedule(payload);
-                setNotice(`Saved recurring schedule “${payload.name}”.`);
-                await refreshCore();
-              }}
-              onToggle={async (sc) => {
-                await api.updateSchedule(sc.id, { is_enabled: !sc.is_enabled });
-                setNotice(`${sc.is_enabled ? 'Paused' : 'Enabled'} schedule “${sc.name}”.`);
-                await refreshCore();
-              }}
-              onDelete={async (id) => {
-                await api.deleteSchedule(id);
-                setNotice('Removed recurring schedule.');
-                await refreshCore();
-              }}
-            />
-          ) : null}
+        {activeTab === 'diagnostics' ? (
+          <DiagnosticsView
+            clientPortalStatus={diagnosticsMeta.client_portal_status}
+            zeroBypassPolicy={diagnosticsMeta.zero_bypass_policy}
+            suppliers={suppliers}
+            onResetCircuit={async (key) => {
+              await api.resetCircuit(key);
+              setNotice(`Reset circuit breaker for ${key} to CLOSED.`);
+              await refreshCore();
+            }}
+            onGenerateReport={async (targetName, targetUrl) => {
+              const res = await api.generateFeasibilityReport({
+                target_portal_name: targetName,
+                target_portal_url: targetUrl,
+              });
+              return res.markdown;
+            }}
+          />
+        ) : null}
 
-          {activeTab === 'diagnostics' ? (
-            <DiagnosticsView
-              clientPortalStatus={diagnosticsMeta.client_portal_status}
-              zeroBypassPolicy={diagnosticsMeta.zero_bypass_policy}
-              suppliers={suppliers}
-              onResetCircuit={async (key) => {
-                await api.resetCircuit(key);
-                setNotice(`Reset circuit breaker for ${key} to CLOSED.`);
-                await refreshCore();
-              }}
-              onGenerateReport={async (targetName, targetUrl) => {
-                const res = await api.generateFeasibilityReport({
-                  target_portal_name: targetName,
-                  target_portal_url: targetUrl,
-                });
-                return res.markdown;
-              }}
-            />
-          ) : null}
-
-          {activeTab === 'exports' ? (
-            <ExportsView
-              exportsList={exportsList}
-              onGenerateExport={async (dataset, fmt, includeArchived) => {
-                const created = await api.createExport({
-                  dataset,
-                  file_format: fmt,
-                  include_archived: includeArchived,
-                });
-                setNotice(`Generated ${created.file_name} (${created.row_count} rows).`);
-                await refreshCore();
-              }}
-            />
-          ) : null}
-        </main>
-      </div>
+        {activeTab === 'exports' ? (
+          <ExportsView
+            exportsList={exportsList}
+            onGenerateExport={async (dataset, fmt, includeArchived) => {
+              const created = await api.createExport({
+                dataset,
+                file_format: fmt,
+                include_archived: includeArchived,
+              });
+              setNotice(`Generated ${created.file_name} (${created.row_count} rows).`);
+              await refreshCore();
+            }}
+          />
+        ) : null}
+      </main>
 
       <ProductFormModal
         open={productModalOpen}

@@ -22,7 +22,7 @@ export function ProductHistoryModal({ open, data, onClose }: ProductHistoryModal
       open={open}
       title={
         product
-          ? `Price History & Audit Trail — SKU ${product.supplier_sku}`
+          ? `Price history for SKU ${product.supplier_sku}`
           : 'Product Price History'
       }
       onClose={onClose}
@@ -32,13 +32,7 @@ export function ProductHistoryModal({ open, data, onClose }: ProductHistoryModal
         <p>Loading price history…</p>
       ) : (
         <>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-              gap: '10px',
-            }}
-          >
+          <div className="history-summary">
             <div className="callout">
               <span style={{ fontSize: '11px', color: 'var(--ink-secondary)' }}>Product</span>
               <strong>{product.name}</strong>
@@ -78,7 +72,7 @@ export function ProductHistoryModal({ open, data, onClose }: ProductHistoryModal
           <div className="panel">
             <div className="panel-header">
               <h2 className="panel-title">
-                Comparable Verified Price Trajectory ({product.expected_currency})
+                Verified price history ({product.expected_currency})
               </h2>
               <span style={{ fontSize: '12px', color: 'var(--ink-secondary)' }}>
                 {data.observations.length} comparable observations
@@ -94,10 +88,7 @@ export function ProductHistoryModal({ open, data, onClose }: ProductHistoryModal
 
           <div className="panel">
             <div className="panel-header">
-              <h2 className="panel-title">Retrieval Attempts &amp; Raw Evidence Audit Log</h2>
-              <span style={{ fontSize: '12px', color: 'var(--ink-secondary)' }}>
-                Failed / mismatched checks never overwrite Last Verified Price
-              </span>
+              <h2 className="panel-title">Check history</h2>
             </div>
             <div className="table-wrapper" style={{ maxHeight: '220px' }}>
               <table className="ledger-table">

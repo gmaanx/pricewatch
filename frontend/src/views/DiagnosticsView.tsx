@@ -48,26 +48,22 @@ export function DiagnosticsView({
     <>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Access Diagnostics &amp; Supplier Feasibility Assessment</h1>
-          <p className="page-desc">
-            Transparent authorization status, conservative rate quotas, circuit-breaker safeguards, and
-            client handover feasibility reporting.
-          </p>
+          <h1 className="page-title">Access Diagnostics</h1>
         </div>
       </div>
 
       <div className="callout callout-warn">
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <ShieldCheck size={16} aria-hidden="true" />
-          <strong>Client Portal Status: {clientPortalStatus}</strong>
+          <strong>Client portal: {clientPortalStatus}</strong>
         </div>
-        <span>{zeroBypassPolicy}</span>
+        <details className="help-note"><summary>Access policy</summary><p>{zeroBypassPolicy}</p></details>
       </div>
 
       <section className="panel" aria-labelledby="diag-suppliers-heading">
         <div className="panel-header">
           <h2 id="diag-suppliers-heading" className="panel-title">
-            Provider Authorization &amp; Circuit-Breaker Matrix
+            Supplier access
           </h2>
         </div>
         <div tabIndex={0} role="region" aria-labelledby="diag-suppliers-heading" className="table-wrapper">
@@ -76,11 +72,11 @@ export function DiagnosticsView({
               <tr>
                 <th>Supplier Source</th>
                 <th>Classification</th>
-                <th>Validation Evidence</th>
-                <th>Auth Environment</th>
+                <th>Validation</th>
+                <th>Authentication</th>
                 <th className="num">Quota</th>
                 <th>Circuit Breaker</th>
-                <th>Recommended Procurement / IT Action</th>
+                <th>Next action</th>
                 <th>Control</th>
               </tr>
             </thead>
@@ -147,7 +143,7 @@ export function DiagnosticsView({
       <section className="panel" aria-labelledby="feasibility-heading">
         <div className="panel-header">
           <h2 id="feasibility-heading" className="panel-title">
-            Generate Sample Technical Feasibility &amp; Onboarding Report
+            Feasibility report
           </h2>
           {reportMarkdown ? (
             <button type="button" className="btn btn-sm" onClick={handleDownloadMarkdown}>
@@ -159,15 +155,10 @@ export function DiagnosticsView({
         <div className="panel-body" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <form
             onSubmit={handleGenerate}
-            style={{
-              display: 'grid',
-              gridTemplateColumns: '1fr 1.2fr auto',
-              gap: '12px',
-              alignItems: 'end',
-            }}
+            className="form-toolbar"
           >
             <div className="field">
-              <label htmlFor="fb-portal-name">Target Supplier / Portal Name</label>
+              <label htmlFor="fb-portal-name">Portal name</label>
               <input
                 id="fb-portal-name"
                 className="input"
@@ -177,7 +168,7 @@ export function DiagnosticsView({
               />
             </div>
             <div className="field">
-              <label htmlFor="fb-portal-url">Target Supplier Endpoint / Portal URL</label>
+              <label htmlFor="fb-portal-url">Portal URL</label>
               <input
                 id="fb-portal-url"
                 className="input mono"

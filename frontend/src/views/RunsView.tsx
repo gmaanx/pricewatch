@@ -35,11 +35,7 @@ export function RunsView({
     <>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Monitoring Run Execution &amp; Quarantine Inspector</h1>
-          <p className="page-desc">
-            Execute bounded-concurrency supplier checks with overlap protection, live progress telemetry,
-            cooperative cancellation, and item-by-item retrieval evidence.
-          </p>
+          <h1 className="page-title">Monitoring Runs</h1>
         </div>
         <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
           <select
@@ -49,7 +45,7 @@ export function RunsView({
             value={supplierFilter ?? ''}
             onChange={(e) => setSupplierFilter(e.target.value ? Number(e.target.value) : null)}
           >
-            <option value="">All Active Suppliers</option>
+            <option value="">All suppliers</option>
             {suppliers.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.supplier_name}
@@ -91,13 +87,13 @@ export function RunsView({
         <section
           className="panel"
           aria-live="polite"
-          style={{ borderColor: '#93C5FD', backgroundColor: '#F8FBFF' }}
+          style={{ borderColor: 'var(--status-warn-border)' }}
         >
           <div className="panel-body" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
               <div>
                 <strong style={{ fontSize: '14px' }}>
-                  Active Monitoring Run #{activeRun.id} — Checking {activeRun.processed_count} of{' '}
+                  Run #{activeRun.id} — Checking {activeRun.processed_count} of{' '}
                   {activeRun.total_products} SKUs ({pct}%)
                 </strong>
                 <div style={{ fontSize: '12px', color: 'var(--ink-secondary)' }}>
@@ -115,17 +111,17 @@ export function RunsView({
               </button>
             </div>
             <div className="progress-track" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-              <div className="progress-fill" style={{ width: `${pct}%` }} />
+              <div className="progress-fill" style={{ transform: `scaleX(${pct / 100})` }} />
             </div>
           </div>
         </section>
       ) : null}
 
-      <div className="two-col-grid" style={{ gridTemplateColumns: '0.78fr 1.62fr' }}>
+      <div className="two-col-grid run-grid">
         <section className="panel" aria-labelledby="run-history-heading">
           <div className="panel-header">
             <h2 id="run-history-heading" className="panel-title">
-              Execution History
+              Run history
             </h2>
           </div>
           <div tabIndex={0} role="region" aria-labelledby="run-history-heading" className="table-wrapper">
@@ -143,16 +139,12 @@ export function RunsView({
                 {runs.map((r) => {
                   const isSelected = detailRun?.id === r.id;
                   return (
-                    <tr
-                      key={r.id}
-                      style={{
-                        backgroundColor: isSelected ? 'var(--accent-brand-soft)' : undefined,
-                      }}
-                    >
+                    <tr key={r.id} className={isSelected ? 'is-selected' : undefined}>
                       <th scope="row">
                         <button
                           type="button"
                           className="btn btn-sm mono"
+                          aria-current={isSelected ? true : undefined}
                           onClick={() => onSelectRun(r.id)}
                         >
                           #{r.id}
@@ -182,13 +174,13 @@ export function RunsView({
           <div className="panel-header">
             <h2 id="run-detail-heading" className="panel-title">
               {detailRun
-                ? `Run #${detailRun.id} Item-by-Item Retrieval Outcomes (${selectedRunDetail?.attempts.length ?? 0} SKUs)`
+                ? `Run #${detailRun.id} results (${selectedRunDetail?.attempts.length ?? 0} SKUs)`
                 : 'Select a Run to Inspect Outcomes'}
             </h2>
             {detailRun ? <StatusBadge status={detailRun.status} /> : null}
           </div>
           {detailRun && detailRun.summary_note ? (
-            <div style={{ padding: '10px 16px', borderBottom: '1px solid var(--border-subtle)', fontSize: '12.5px', color: 'var(--ink-secondary)', backgroundColor: '#FAFBFD' }}>
+            <div style={{ padding: '10px 16px', borderBottom: '1px solid var(--border-subtle)', fontSize: '12.5px', color: 'var(--ink-secondary)', backgroundColor: 'var(--bg-input)' }}>
               {detailRun.summary_note}
             </div>
           ) : null}

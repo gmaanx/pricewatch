@@ -91,7 +91,7 @@ def main() -> None:
 
                 # 1. Overview Dashboard
                 page.goto(base_url, wait_until="networkidle")
-                page.get_by_role("heading", name="Procurement Price Integrity Overview").wait_for()
+                page.get_by_role("heading", name="Price Overview").wait_for()
                 snap(
                     "01-overview-dashboard.png",
                     "Overview Dashboard — Price Integrity KPIs, Alerts & Supplier Circuit Breakers",
@@ -100,7 +100,7 @@ def main() -> None:
                 )
 
                 # 2. Product Management
-                page.get_by_role("button", name="Products & SKUs").click()
+                page.get_by_role("button", name="Products", exact=True).click()
                 page.get_by_text("00048210").first.wait_for()
                 snap(
                     "02-product-management.png",
@@ -123,7 +123,7 @@ def main() -> None:
 
                 # 4. Product Price History
                 page.get_by_label("View price history for SKU 00048210").click()
-                page.get_by_text("Comparable Verified Price Trajectory (EUR)").wait_for()
+                page.get_by_role("heading", name="Verified price history (EUR)").wait_for()
                 snap(
                     "04-product-price-history.png",
                     "Comparable Price History Chart & Raw Evidence Audit Trail",
@@ -157,7 +157,7 @@ def main() -> None:
 
                 # 7. Scheduler
                 page.get_by_role("button", name="Schedules").click()
-                page.get_by_role("heading", name="Recurring Monitoring Schedules").wait_for()
+                page.get_by_role("heading", name="Schedules", exact=True).wait_for()
                 snap(
                     "07-scheduler.png",
                     "SQLite-Persisted Recurring Procurement Schedules",
@@ -166,7 +166,7 @@ def main() -> None:
                 )
 
                 # 8. Access Diagnostics & Feasibility Report
-                page.get_by_role("button", name="Access Diagnostics").click()
+                page.get_by_role("button", name="Diagnostics", exact=True).click()
                 page.get_by_role("button", name="Generate Feasibility Report").click()
                 page.get_by_label("Generated feasibility report").wait_for()
                 page.evaluate("window.scrollTo(0, 210)")
@@ -179,13 +179,13 @@ def main() -> None:
                 page.evaluate("window.scrollTo(0, 0)")
 
                 # 9. Export Management (+ copy real generated CSV & XLSX into samples/exports/)
-                page.get_by_role("button", name="Exports (.xlsx / .csv)").click()
+                page.get_by_role("button", name="Exports", exact=True).click()
                 page.get_by_role("button", name="Generate Excel (.xlsx)").click()
-                page.get_by_text("Generated Export Files (1)").wait_for(timeout=15_000)
+                page.get_by_role("heading", name="Export files (1)").wait_for(timeout=15_000)
                 page.get_by_role("button", name="Generate UTF-8 BOM (.csv)").click()
-                page.get_by_text("Generated Export Files (2)").wait_for(timeout=15_000)
+                page.get_by_role("heading", name="Export files (2)").wait_for(timeout=15_000)
                 page.get_by_role("button", name="Generate History (.xlsx)").click()
-                page.get_by_text("Generated Export Files (3)").wait_for(timeout=15_000)
+                page.get_by_role("heading", name="Export files (3)").wait_for(timeout=15_000)
                 snap(
                     "09-export-management.png",
                     "Spreadsheet & CSV Export Center — OpenPyXL Text-Typed SKUs & CSV Guidance",
